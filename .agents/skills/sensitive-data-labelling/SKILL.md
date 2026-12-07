@@ -13,6 +13,8 @@ description: >
 
 # Sensitive Data Labelling
 
+The canonical contract for this feature is `docs/specs/2026-12-07-sensitive-data-masking.md` in the Faster Fixes repository. This skill is the execution guide for applying it to a site.
+
 Use this skill when a site already runs the Faster Fixes widget and its
 screenshots must not contain personal or sensitive data. The job is site
 markup, not widget code. Do not modify the widget package, the API or the
