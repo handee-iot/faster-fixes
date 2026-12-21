@@ -118,10 +118,10 @@ export async function POST(req: NextRequest, { params }: RouteParams) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  // Reviewer uploads share the widget's submit budget; Member uploads are
-  // already bounded by their session.
+  // Reviewer uploads use the upload budget, not the feedback submit budget;
+  // Member uploads are already bounded by their session.
   if (uploader.reviewer) {
-    const { allowed } = await checkRateLimit(feedback.projectId, "submit");
+    const { allowed } = await checkRateLimit(feedback.projectId, "upload");
     if (!allowed) {
       return NextResponse.json(
         { error: "Rate limit exceeded. Try again later." },

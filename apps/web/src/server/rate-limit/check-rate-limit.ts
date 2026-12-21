@@ -11,7 +11,14 @@ type RateLimitConfig = {
 };
 
 const RATE_LIMITS = {
-  submit: { max: 100, windowMs: 3_600_000 } satisfies RateLimitConfig,
+  // Feedback creates, replies, edits and deletes share one project budget. A
+  // QA blitz creates dozens of feedbacks in a session; 500 leaves room while
+  // staying a backstop against an abusive token.
+  submit: { max: 500, windowMs: 3_600_000 } satisfies RateLimitConfig,
+  // Screenshot and attachment uploads are part of the same feedback, so they
+  // get their own bucket instead of charging the submit budget twice. This
+  // also bounds upload bandwidth independently of how many feedbacks exist.
+  upload: { max: 500, windowMs: 3_600_000 } satisfies RateLimitConfig,
   read: { max: 1000, windowMs: 3_600_000 } satisfies RateLimitConfig,
   // Agent ceilings are plan-tiered (see AGENT_API_RATE_LIMITS); the `max` here
   // is only a fallback and is overridden per request via `overrideMax`.
