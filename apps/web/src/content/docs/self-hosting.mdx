@@ -126,3 +126,5 @@ After the first deploy:
 3. Check Inngest's dashboard to confirm events are being received.
 
 Your instance is now ready. Point your clients' widgets at `NEXT_PUBLIC_FF_API_ORIGIN` and connect your AI coding agent via the [MCP server](/docs/mcp/setup).
+
+> **Self-hosted MCP version:** this fork does not expose the cloud `/api/mcp` endpoint. Pin MCP clients to `@fasterfixes/mcp@0.0.6` (`npx -y @fasterfixes/mcp@0.0.6`). A bare `npx -y @fasterfixes/mcp` now resolves to 1.x, which is a stdio bridge to `/api/mcp` and exits with code 1 on this instance.

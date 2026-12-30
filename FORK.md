@@ -115,6 +115,14 @@ Deploy artifacts:
   silently never send. Bit us on 19 Oct 2026: the app listed 17 of 20
   functions, so the reviewer invite, resolve and reply emails had never
   delivered.
+- **Pin self-hosted MCP clients to `@fasterfixes/mcp@0.0.6`.** Upstream
+  `@fasterfixes/mcp` 1.x (published 30 Dec 2026) is a stdio bridge to the
+  instance's `/api/mcp`; this fork does not expose that endpoint yet. A bare
+  `npx -y @fasterfixes/mcp` now resolves to 1.0.0 and exits with code 1 ("no MCP
+  server at /api/mcp"). Use `npx -y @fasterfixes/mcp@0.0.6` in client configs
+  until the remote MCP is backported. 0.0.6 talks to the existing
+  `/api/v1/agent/*` API (list, create, update status); the newer `get_feedback`
+  and `list_videos` tools need the later agent API.
 - **The widget bundle is not cached, by design.** `/widget.iife.js` answers
   `Cache-Control: no-store` because Cloudflare's Browser Cache TTL rewrote a
   short `max-age` to four hours on this zone, which left installed sites on the
